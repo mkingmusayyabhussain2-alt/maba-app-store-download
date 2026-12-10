@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://maba-app-store-download.vercel.app/sitemap.xml
