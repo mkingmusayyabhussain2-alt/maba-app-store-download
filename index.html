@@ -29,7 +29,7 @@
   .brand-logo { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; box-shadow: 0 0 24px rgba(16,185,129,.45); }
   .brand-name { font-size: 20px; font-weight: 800; letter-spacing: .2px; }
   .brand-name span { color: #34d399; }
-  .ver-badge { margin-left: auto; font-size: 12px; font-weight: 700; color: #6ee7b7; background: rgba(16,185,129,.14); border: 1px solid rgba(16,185,129,.35); padding: 5px 12px; border-radius: 999px; }
+  .ver-badge { margin-left: 0; font-size: 12px; font-weight: 700; color: #6ee7b7; background: rgba(16,185,129,.14); border: 1px solid rgba(16,185,129,.35); padding: 5px 12px; border-radius: 999px; }
 
   /* Hero */
   .hero { padding: 44px 0 64px; }
@@ -119,6 +119,11 @@
   @media (max-width: 520px) {
     .features { grid-template-columns: 1fr; }
   }
+
+  /* Winter look */
+  .winter-badge { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #bae6fd; background: rgba(56,189,248,.12); border: 1px solid rgba(125,211,252,.35); padding: 5px 12px; border-radius: 999px; }
+  .winter-badge svg { width: 13px; height: 13px; }
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
 </style>
 </head>
 <body>
@@ -127,7 +132,8 @@
   <div class="wrap">
     <img class="brand-logo" src="logo.jpg" alt="MABA App Store logo" />
     <div class="brand-name">MABA <span>App Store</span></div>
-    <span class="ver-badge">v1.4.3</span>
+    <span class="winter-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5"/></svg> Winter look</span>
+    <span class="ver-badge">v1.4.4</span>
   </div>
 </header>
 
@@ -141,7 +147,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12" /><path d="M6 10l6 6 6-6" /><path d="M4 20h16" /></svg>
         APK Download karo
       </a>
-      <p class="dl-meta">v1.4.3 &bull; 414 KB &bull; Android 7.0+ &bull; Free, hamesha</p>
+      <p class="dl-meta">v1.4.4 &bull; 442 KB &bull; Android 7.0+ &bull; Free, hamesha</p>
       <a class="store-link" href="https://maba-app-store-live.vercel.app/">Store website dekho &rarr;</a>
     </div>
 
@@ -203,7 +209,7 @@
       <div class="step">
         <div class="num">1</div>
         <h3>APK download karo</h3>
-        <p>Upar wala green button dabao. APK sirf 414 KB ki hai — secondon mein download ho jaye gi.</p>
+        <p>Upar wala green button dabao. APK sirf 442 KB ki hai — secondon mein download ho jaye gi.</p>
       </div>
       <div class="step">
         <div class="num">2</div>
@@ -227,13 +233,13 @@
       <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" /><path d="M9 12l2 2 4-4" /></svg>Official Verification</h3>
       <p>Sirf is website se download karo. File asli hai ya nahi, is ke SHA-256 hash se check karo — download ki hui APK ka hash bilkul yehi hona chahiye:</p>
       <div class="hash-row">
-        <code id="apk-hash">040aee52d6c94ba9b4b82ceae92d69691bbd9044ae9d778ab3a76d027d9417b5</code>
+        <code id="apk-hash">d2723cb69075b7a72e76c0d8a5b52cdddf94d78338a1df4c8b93d0167fa8cce9</code>
         <button class="copy-btn" type="button" id="copy-hash">Copy karo</button>
       </div>
       <div class="verify-meta">
-        <span>Version: <b>v1.4.3</b></span>
+        <span>Version: <b>v1.4.4</b></span>
         <span>Package: <b>com.maba.appstore</b></span>
-        <span>Size: <b>414 KB</b></span>
+        <span>Size: <b>442 KB</b></span>
       </div>
       <p class="signer">Signing certificate (SHA-256): <code>e1767b3a48da28c250a4c1575035f5282f8ed31eb19e4fda7afe75ebe54ec6f8</code><br />Har official update isi certificate se sign hoti hai — ye badal jaye to file asli nahi.</p>
     </div>
@@ -246,7 +252,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12" /><path d="M6 10l6 6 6-6" /><path d="M4 20h16" /></svg>
       MABA App Store Download karo
     </a>
-    <p>v1.4.3 &bull; 414 KB &bull; Android 7.0 ya us se upar</p>
+    <p>v1.4.4 &bull; 442 KB &bull; Android 7.0 ya us se upar</p>
   </div>
 </div>
 
@@ -254,7 +260,7 @@
   <div class="wrap">
     <span><strong>MABA TECH</strong> — MABA App Store</span>
     <a href="https://maba-app-store-live.vercel.app/">Store website</a>
-    <span class="right">v1.4.3 &bull; Dec 2026</span>
+    <span class="right">v1.4.4 &bull; Dec 2026</span>
   </div>
 </footer>
 
@@ -299,6 +305,34 @@
       }
     });
   })();
+</script>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+<script>
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c = document.getElementById('snow'), ctx = c.getContext('2d');
+  var w, h, flakes = [];
+  function resize() { w = c.width = innerWidth; h = c.height = innerHeight; }
+  resize(); addEventListener('resize', resize);
+  for (var i = 0; i < 40; i++) flakes.push({
+    x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+    r: 1.2 + Math.random() * 2.6, s: 0.25 + Math.random() * 0.55,
+    p: Math.random() * 6.28, a: 0.35 + Math.random() * 0.5, b: Math.random() < 0.45
+  });
+  (function tick() {
+    ctx.clearRect(0, 0, w, h);
+    flakes.forEach(function (f) {
+      f.y += f.s; f.p += 0.008;
+      if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+      ctx.beginPath();
+      ctx.arc(f.x + Math.sin(f.p) * 12, f.y, f.r, 0, 6.29);
+      ctx.fillStyle = f.b ? 'rgba(150,200,250,' + f.a + ')' : 'rgba(255,255,255,' + f.a + ')';
+      ctx.fill();
+    });
+    requestAnimationFrame(tick);
+  })();
+})();
 </script>
 </body>
 </html>
