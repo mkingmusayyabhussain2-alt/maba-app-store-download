@@ -85,6 +85,22 @@
   .step h3 { font-size: 17px; margin-top: 14px; }
   .step p { font-size: 14px; color: rgba(236,253,245,.65); margin-top: 6px; }
 
+
+  /* Official verification */
+  .verify { max-width: 760px; margin: 36px auto 0; background: rgba(16,185,129,.07); border: 1px solid rgba(16,185,129,.35); border-radius: 22px; padding: 26px 24px; text-align: left; }
+  .verify h3 { font-size: 19px; display: flex; align-items: center; gap: 10px; }
+  .verify h3 svg { width: 24px; height: 24px; color: #34d399; flex-shrink: 0; }
+  .verify > p { font-size: 14px; color: rgba(236,253,245,.7); margin-top: 10px; }
+  .verify .hash-row { display: flex; gap: 10px; align-items: stretch; margin-top: 14px; }
+  .verify code { flex: 1; min-width: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.7; word-break: break-all; background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 12px 14px; color: #6ee7b7; }
+  .copy-btn { flex-shrink: 0; align-self: center; background: #10b981; color: #022c22; border: 0; border-radius: 999px; padding: 10px 18px; font-size: 14px; font-weight: 800; cursor: pointer; font-family: inherit; }
+  .copy-btn:active { transform: scale(.97); }
+  .verify-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 16px; font-size: 13px; color: rgba(236,253,245,.6); }
+  .verify-meta b { color: #ecfdf5; font-weight: 700; }
+  .verify .signer { margin-top: 12px; font-size: 12px; color: rgba(236,253,245,.5); word-break: break-all; }
+  .verify .signer code { font-size: 11px; padding: 2px 8px; border-radius: 8px; }
+  @media (max-width: 520px) { .verify .hash-row { flex-direction: column; } .copy-btn { align-self: flex-start; } }
+
   .cta { text-align: center; padding: 64px 0 72px; }
   .cta .dl-btn { margin-top: 0; }
   .cta p { margin-top: 16px; font-size: 14px; color: rgba(236,253,245,.55); }
@@ -203,6 +219,27 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <h2>Official App ki Pehchan</h2>
+    <p class="sub">Asli MABA App Store sirf yahin se milti hai.</p>
+    <div class="verify">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" /><path d="M9 12l2 2 4-4" /></svg>Official Verification</h3>
+      <p>Sirf is website se download karo. File asli hai ya nahi, is ke SHA-256 hash se check karo — download ki hui APK ka hash bilkul yehi hona chahiye:</p>
+      <div class="hash-row">
+        <code id="apk-hash">040aee52d6c94ba9b4b82ceae92d69691bbd9044ae9d778ab3a76d027d9417b5</code>
+        <button class="copy-btn" type="button" id="copy-hash">Copy karo</button>
+      </div>
+      <div class="verify-meta">
+        <span>Version: <b>v1.4.3</b></span>
+        <span>Package: <b>com.maba.appstore</b></span>
+        <span>Size: <b>414 KB</b></span>
+      </div>
+      <p class="signer">Signing certificate (SHA-256): <code>e1767b3a48da28c250a4c1575035f5282f8ed31eb19e4fda7afe75ebe54ec6f8</code><br />Har official update isi certificate se sign hoti hai — ye badal jaye to file asli nahi.</p>
+    </div>
+  </div>
+</section>
+
 <div class="cta">
   <div class="wrap">
     <a class="dl-btn" href="maba-app-store.apk" download>
@@ -238,6 +275,30 @@
       } catch (e) {}
     });
   });
+
+  // Official hash copy button.
+  (function () {
+    var btn = document.getElementById('copy-hash');
+    var hashEl = document.getElementById('apk-hash');
+    if (!btn || !hashEl) return;
+    btn.addEventListener('click', function () {
+      var text = hashEl.textContent.trim();
+      function done() {
+        btn.textContent = 'Copy ho gaya';
+        setTimeout(function () { btn.textContent = 'Copy karo'; }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {});
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  })();
 </script>
 </body>
 </html>
