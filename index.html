@@ -221,5 +221,23 @@
   </div>
 </footer>
 
+<script>
+  // Downloads ka hisaab: APK button dabte hi store ko aik chhota sa
+  // ping jata hai taake owner ko pata chale kitne download hue.
+  // Fire-and-forget hai — download kabhi nahi rukta, fail ho to bhi
+  // koi asar nahi. Koi personal data nahi jata.
+  document.querySelectorAll('.dl-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      try {
+        fetch('https://maba-app-store-live.vercel.app/api/track-download', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ source: 'download-site' }),
+          keepalive: true
+        }).catch(function () {});
+      } catch (e) {}
+    });
+  });
+</script>
 </body>
 </html>
