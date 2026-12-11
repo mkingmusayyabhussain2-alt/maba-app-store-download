@@ -124,6 +124,61 @@
   .winter-badge { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #bae6fd; background: rgba(56,189,248,.12); border: 1px solid rgba(125,211,252,.35); padding: 5px 12px; border-radius: 999px; }
   .winter-badge svg { width: 13px; height: 13px; }
   #snow { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
+
+  /* Winter HEAVY — har jagah barf jami hui */
+  .card, .step, .verify, .phone, .dl-btn, .copy-btn, .winter-badge, .ver-badge { position: relative; }
+  .card::before, .step::before, .verify::before, .phone::before, .dl-btn::before {
+    content: ""; position: absolute; left: -3px; right: -3px; top: -11px; height: 22px;
+    z-index: 6; pointer-events: none; border-radius: 999px;
+    background:
+      radial-gradient(ellipse 36px 14px at 7% 88%, #fff 62%, transparent 63%),
+      radial-gradient(ellipse 48px 17px at 22% 93%, #fff 62%, transparent 63%),
+      radial-gradient(ellipse 32px 13px at 38% 87%, #fff 62%, transparent 63%),
+      radial-gradient(ellipse 52px 18px at 55% 95%, #fff 62%, transparent 63%),
+      radial-gradient(ellipse 34px 13px at 71% 88%, #fff 62%, transparent 63%),
+      radial-gradient(ellipse 46px 16px at 86% 93%, #fff 62%, transparent 63%),
+      radial-gradient(ellipse 30px 12px at 96% 88%, #fff 62%, transparent 63%),
+      linear-gradient(180deg, #fff 30%, #d9ecff 100%);
+    filter: drop-shadow(0 3px 3px rgba(125,180,235,.5));
+  }
+  .card::after, .step::after, .verify::after, .phone::after {
+    content: ""; position: absolute; left: 12px; right: 12px; top: 8px; height: 14px;
+    z-index: 6; pointer-events: none;
+    background: linear-gradient(180deg, rgba(230,246,255,.95), rgba(150,205,250,.4));
+    clip-path: polygon(0 0,2% 100%,4% 0,7% 60%,9% 0,12% 90%,14% 0,17% 55%,19% 0,22% 100%,24% 0,27% 68%,29% 0,32% 92%,34% 0,37% 58%,39% 0,42% 100%,44% 0,47% 70%,49% 0,52% 94%,54% 0,57% 60%,59% 0,62% 100%,64% 0,67% 66%,69% 0,72% 90%,74% 0,77% 56%,79% 0,82% 100%,84% 0,87% 72%,89% 0,92% 92%,94% 0,97% 62%,99% 100%,100% 0);
+  }
+  .card, .step, .verify {
+    border-color: rgba(186,225,255,.45);
+    box-shadow: 0 0 22px rgba(150,205,250,.18), inset 0 10px 14px -8px rgba(255,255,255,.35);
+  }
+  .phone { border-color: rgba(186,225,255,.5); box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 70px rgba(150,205,250,.35); }
+  .dl-btn { background: linear-gradient(135deg, #a7f3d0, #10b981 45%, #059669); box-shadow: 0 8px 32px rgba(16,185,129,.45), 0 0 26px rgba(150,205,250,.5), inset 0 8px 9px -4px rgba(255,255,255,.95); }
+  .copy-btn::before, .winter-badge::before, .ver-badge::before, .phone-tile::before, .phone-search::before {
+    content: ""; position: absolute; left: 8%; right: 8%; top: -6px; height: 12px;
+    z-index: 6; pointer-events: none; border-radius: 999px;
+    background:
+      radial-gradient(ellipse 22px 9px at 20% 90%, #fff 62%, transparent 63%),
+      radial-gradient(ellipse 28px 11px at 52% 95%, #fff 62%, transparent 63%),
+      radial-gradient(ellipse 22px 9px at 84% 90%, #fff 62%, transparent 63%),
+      linear-gradient(180deg, #fff 35%, #d9ecff 100%);
+    filter: drop-shadow(0 2px 2px rgba(125,180,235,.5));
+  }
+  .phone-tile, .phone-search { position: relative; border-color: rgba(186,225,255,.4); }
+  .brand-logo, .hero-logo { border: 2px solid rgba(186,225,255,.65); box-shadow: 0 0 34px rgba(150,205,250,.5), 0 0 24px rgba(16,185,129,.4); }
+  h1, h2 { position: relative; }
+  h2::before {
+    content: ""; position: absolute; left: 50%; transform: translateX(-50%); top: -14px;
+    width: min(340px, 80%); height: 14px; pointer-events: none; border-radius: 999px;
+    background:
+      radial-gradient(ellipse 30px 10px at 16% 90%, #fff 62%, transparent 63%),
+      radial-gradient(ellipse 42px 13px at 46% 95%, #fff 62%, transparent 63%),
+      radial-gradient(ellipse 30px 10px at 78% 90%, #fff 62%, transparent 63%),
+      linear-gradient(180deg, #fff 35%, #d9ecff 100%);
+    filter: drop-shadow(0 2px 3px rgba(125,180,235,.55));
+  }
+  .card .ic, .step .num { box-shadow: 0 0 16px rgba(150,205,250,.45), inset 0 6px 7px -4px rgba(255,255,255,.95); }
+  #drift { position: fixed; left: 0; right: 0; bottom: 0; height: 54px; z-index: 30; pointer-events: none; }
+  body { background: radial-gradient(700px 340px at 15% -5%, rgba(150,205,250,.16), transparent 60%), radial-gradient(600px 300px at 90% 0%, rgba(56,189,248,.12), transparent 60%), #07110c; }
 </style>
 </head>
 <body>
@@ -133,7 +188,7 @@
     <img class="brand-logo" src="logo.jpg" alt="MABA App Store logo" />
     <div class="brand-name">MABA <span>App Store</span></div>
     <span class="winter-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5"/></svg> Winter look</span>
-    <span class="ver-badge">v1.4.4</span>
+    <span class="ver-badge">v1.4.5</span>
   </div>
 </header>
 
@@ -147,7 +202,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12" /><path d="M6 10l6 6 6-6" /><path d="M4 20h16" /></svg>
         APK Download karo
       </a>
-      <p class="dl-meta">v1.4.4 &bull; 442 KB &bull; Android 7.0+ &bull; Free, hamesha</p>
+      <p class="dl-meta">v1.4.5 &bull; 434 KB &bull; Android 7.0+ &bull; Free, hamesha</p>
       <a class="store-link" href="https://maba-app-store-live.vercel.app/">Store website dekho &rarr;</a>
     </div>
 
@@ -209,7 +264,7 @@
       <div class="step">
         <div class="num">1</div>
         <h3>APK download karo</h3>
-        <p>Upar wala green button dabao. APK sirf 442 KB ki hai — secondon mein download ho jaye gi.</p>
+        <p>Upar wala green button dabao. APK sirf 434 KB ki hai — secondon mein download ho jaye gi.</p>
       </div>
       <div class="step">
         <div class="num">2</div>
@@ -233,13 +288,13 @@
       <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" /><path d="M9 12l2 2 4-4" /></svg>Official Verification</h3>
       <p>Sirf is website se download karo. File asli hai ya nahi, is ke SHA-256 hash se check karo — download ki hui APK ka hash bilkul yehi hona chahiye:</p>
       <div class="hash-row">
-        <code id="apk-hash">d2723cb69075b7a72e76c0d8a5b52cdddf94d78338a1df4c8b93d0167fa8cce9</code>
+        <code id="apk-hash">fa608ed3049c966e8f5a004ad1eee4af8e51de5d3afa4a559227b1978ff4a331</code>
         <button class="copy-btn" type="button" id="copy-hash">Copy karo</button>
       </div>
       <div class="verify-meta">
-        <span>Version: <b>v1.4.4</b></span>
+        <span>Version: <b>v1.4.5</b></span>
         <span>Package: <b>com.maba.appstore</b></span>
-        <span>Size: <b>442 KB</b></span>
+        <span>Size: <b>434 KB</b></span>
       </div>
       <p class="signer">Signing certificate (SHA-256): <code>e1767b3a48da28c250a4c1575035f5282f8ed31eb19e4fda7afe75ebe54ec6f8</code><br />Har official update isi certificate se sign hoti hai — ye badal jaye to file asli nahi.</p>
     </div>
@@ -252,7 +307,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12" /><path d="M6 10l6 6 6-6" /><path d="M4 20h16" /></svg>
       MABA App Store Download karo
     </a>
-    <p>v1.4.4 &bull; 442 KB &bull; Android 7.0 ya us se upar</p>
+    <p>v1.4.5 &bull; 434 KB &bull; Android 7.0 ya us se upar</p>
   </div>
 </div>
 
@@ -260,7 +315,7 @@
   <div class="wrap">
     <span><strong>MABA TECH</strong> — MABA App Store</span>
     <a href="https://maba-app-store-live.vercel.app/">Store website</a>
-    <span class="right">v1.4.4 &bull; Dec 2026</span>
+    <span class="right">v1.4.5 &bull; Dec 2026</span>
   </div>
 </footer>
 
@@ -307,6 +362,7 @@
   })();
 </script>
 
+<svg id="drift" aria-hidden="true" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,90 L0,58 C120,34 240,66 380,50 C520,34 620,62 760,48 C900,34 1010,64 1150,50 C1280,38 1370,58 1440,46 L1440,90 Z" fill="rgba(255,255,255,0.92)"/><path d="M0,90 L0,72 C160,52 300,78 470,64 C640,50 780,76 950,62 C1120,48 1280,74 1440,60 L1440,90 Z" fill="rgba(217,236,255,0.85)"/></svg>
 <canvas id="snow" aria-hidden="true"></canvas>
 <script>
 (function () {
@@ -315,10 +371,10 @@
   var w, h, flakes = [];
   function resize() { w = c.width = innerWidth; h = c.height = innerHeight; }
   resize(); addEventListener('resize', resize);
-  for (var i = 0; i < 40; i++) flakes.push({
+  for (var i = 0; i < 95; i++) flakes.push({
     x: Math.random() * innerWidth, y: Math.random() * innerHeight,
-    r: 1.2 + Math.random() * 2.6, s: 0.25 + Math.random() * 0.55,
-    p: Math.random() * 6.28, a: 0.35 + Math.random() * 0.5, b: Math.random() < 0.45
+    r: 1 + Math.random() * 3.9, s: 0.3 + Math.random() * 0.8,
+    p: Math.random() * 6.28, a: 0.4 + Math.random() * 0.55, b: Math.random() < 0.45
   });
   (function tick() {
     ctx.clearRect(0, 0, w, h);
@@ -326,7 +382,7 @@
       f.y += f.s; f.p += 0.008;
       if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
       ctx.beginPath();
-      ctx.arc(f.x + Math.sin(f.p) * 12, f.y, f.r, 0, 6.29);
+      ctx.arc(f.x + Math.sin(f.p) * 20, f.y, f.r, 0, 6.29);
       ctx.fillStyle = f.b ? 'rgba(150,200,250,' + f.a + ')' : 'rgba(255,255,255,' + f.a + ')';
       ctx.fill();
     });
