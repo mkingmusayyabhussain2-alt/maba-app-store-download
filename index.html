@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ur">
+<html lang="ur" dir="ltr">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>MABA App Store — Apni App Store | APK Download</title>
-<meta name="description" content="MABA App Store — apni app store. 4,700+ free apps, Play Store jesa install, in-app updates. APK download karo, bilkul free." />
+<title data-i18n="title">MABA App Store — Apni App Store | APK Download</title>
+<meta name="description" id="meta-desc" content="MABA App Store — apni app store. 4,700+ free apps, Play Store jesa install, in-app updates. APK download karo, bilkul free." />
 <meta property="og:title" content="MABA App Store — APK Download" />
 <meta property="og:description" content="4,700+ free apps. Play Store jesa install. Bilkul free." />
 <meta property="og:image" content="logo.jpg" />
@@ -179,6 +179,25 @@
   .card .ic, .step .num { box-shadow: 0 0 16px rgba(150,205,250,.45), inset 0 6px 7px -4px rgba(255,255,255,.95); }
   #drift { position: fixed; left: 0; right: 0; bottom: 0; height: 54px; z-index: 30; pointer-events: none; }
   body { background: radial-gradient(700px 340px at 15% -5%, rgba(150,205,250,.16), transparent 60%), radial-gradient(600px 300px at 90% 0%, rgba(56,189,248,.12), transparent 60%), #07110c; }
+
+  /* Language picker */
+  header .wrap { flex-wrap: wrap; }
+  .lang-picker { position: relative; }
+  .lang-btn { display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-size: 12px; font-weight: 700; color: #bae6fd; background: rgba(56,189,248,.12); border: 1px solid rgba(125,211,252,.35); padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+  .lang-btn svg { width: 14px; height: 14px; }
+  .lang-menu { position: absolute; top: calc(100% + 8px); inset-inline-end: 0; z-index: 60; min-width: 220px; max-height: 70vh; overflow-y: auto; background: #0b1f16; border: 1px solid rgba(186,225,255,.4); border-radius: 16px; padding: 6px; box-shadow: 0 24px 60px rgba(0,0,0,.65), 0 0 30px rgba(150,205,250,.25); }
+  .lang-menu[hidden] { display: none; }
+  .lang-item { display: flex; align-items: center; gap: 8px; width: 100%; text-align: start; font-family: inherit; font-size: 14px; font-weight: 600; color: #ecfdf5; background: none; border: 0; border-radius: 10px; padding: 9px 12px; cursor: pointer; }
+  .lang-item:hover, .lang-item:focus-visible { background: rgba(16,185,129,.16); }
+  .lang-item .en-name { margin-inline-start: auto; font-size: 11px; font-weight: 600; color: rgba(236,253,245,.5); }
+  .lang-item .check { width: 16px; flex-shrink: 0; color: #34d399; font-weight: 900; }
+  /* RTL tweaks */
+  [dir="rtl"] body { font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", system-ui, sans-serif; }
+  [dir="rtl"] .winter-badge { margin-left: 0; margin-right: auto; }
+  [dir="rtl"] .phone-update b { margin-left: 0; margin-right: auto; }
+  [dir="rtl"] footer .right { margin-left: 0; margin-right: auto; }
+  [dir="rtl"] .verify { text-align: right; }
+  [dir="rtl"] h1 { letter-spacing: 0; }
 </style>
 </head>
 <body>
@@ -187,8 +206,15 @@
   <div class="wrap">
     <img class="brand-logo" src="logo.jpg" alt="MABA App Store logo" />
     <div class="brand-name">MABA <span>App Store</span></div>
-    <span class="winter-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5"/></svg> Winter look</span>
+    <span class="winter-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5"/></svg> <span data-i18n="winter">Winter look</span></span>
     <span class="ver-badge">v1.4.6</span>
+    <div class="lang-picker">
+      <button class="lang-btn" type="button" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Zuban / Language">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z" /></svg>
+        <span id="lang-current">Roman Urdu</span>
+      </button>
+      <div class="lang-menu" id="lang-menu" role="listbox" hidden></div>
+    </div>
   </div>
 </header>
 
@@ -196,14 +222,14 @@
   <div class="wrap">
     <div>
       <img class="hero-logo" src="logo.jpg" alt="MABA App Store" />
-      <h1>Apni App Store.<br /><span class="green">Bilkul Free.</span></h1>
-      <p class="tagline">4,700+ free apps — seedha apne phone par. Play Store jesa install, in-app updates, aur koi account banane ki zaroorat nahi.</p>
+      <h1><span data-i18n="heroA">Apni App Store.</span><br /><span class="green" data-i18n="heroB">Bilkul Free.</span></h1>
+      <p class="tagline" data-i18n="tagline">4,700+ free apps — seedha apne phone par. Play Store jesa install, in-app updates, aur koi account banane ki zaroorat nahi.</p>
       <a class="dl-btn" href="maba-app-store.apk" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12" /><path d="M6 10l6 6 6-6" /><path d="M4 20h16" /></svg>
-        APK Download karo
+        <span data-i18n="dlBtn">APK Download karo</span>
       </a>
-      <p class="dl-meta">v1.4.6 &bull; 438 KB &bull; Android 7.0+ &bull; Free, hamesha</p>
-      <a class="store-link" href="https://maba-app-store-live.vercel.app/">Store website dekho &rarr;</a>
+      <p class="dl-meta">v1.4.6 &bull; 438 KB &bull; Android 7.0+ &bull; <span data-i18n="freeAlways">Free, hamesha</span></p>
+      <a class="store-link" href="https://maba-app-store-live.vercel.app/" data-i18n="storeLink">Store website dekho &rarr;</a>
     </div>
 
     <div class="phone" aria-hidden="true">
@@ -211,16 +237,16 @@
         <div class="phone-notch"></div>
         <div class="phone-search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" /></svg>
-          Apps search karo&hellip;
+          <span data-i18n="phoneSearch">Apps search karo&hellip;</span>
         </div>
-        <div class="phone-update">New update available <b>Update now</b></div>
+        <div class="phone-update"><span data-i18n="phoneUpdate">New update available</span> <b data-i18n="phoneUpdateBtn">Update now</b></div>
         <div class="phone-grid">
-          <div class="phone-tile"><img src="https://f-droid.org/repo/org.videolan.vlc/en-US/icon_yAfSvPRJukZzMMfUzvbYqwaD1XmHXNtiPBtuPVHW-6s=.png" alt="" /><p>VLC</p><span>Install</span></div>
-          <div class="phone-tile"><img src="https://f-droid.org/repo/org.schabi.newpipe/en-US/icon_OHy4y1W-fJCNhHHOBCM9V_cxZNJJgbcNkB-x7UDTY9Q=.png" alt="" /><p>NewPipe</p><span>Install</span></div>
-          <div class="phone-tile"><img src="https://f-droid.org/repo/com.ichi2.anki/en-US/icon_VE0ysf8rdK-8bnOG2EmdljR6CgRc0tru3v1tCFCTy0c=.png" alt="" /><p>AnkiDroid</p><span>Install</span></div>
-          <div class="phone-tile"><img src="https://f-droid.org/repo/org.wikipedia/en-US/icon_Z9wprwa6ZGVuIVGDvXIrqKTMPNP-9xliVcQ9RN9eOvs=.png" alt="" /><p>Wikipedia</p><span>Install</span></div>
-          <div class="phone-tile"><img src="https://f-droid.org/repo/com.termux/en-US/icon_7jMZ7XD80oeucmGEaTwktIRZexLtGWvJfKdVD6Wu2SI=.png" alt="" /><p>Termux</p><span>Install</span></div>
-          <div class="phone-tile"><img src="https://f-droid.org/repo/net.osmand.plus/en-US/icon_R5cswkpVpZLwTsPD855ukLX_czuOczFwZLn7pCxaB-k=.png" alt="" /><p>OsmAnd</p><span>Install</span></div>
+          <div class="phone-tile"><img src="https://f-droid.org/repo/org.videolan.vlc/en-US/icon_yAfSvPRJukZzMMfUzvbYqwaD1XmHXNtiPBtuPVHW-6s=.png" alt="" /><p>VLC</p><span data-i18n="install">Install</span></div>
+          <div class="phone-tile"><img src="https://f-droid.org/repo/org.schabi.newpipe/en-US/icon_OHy4y1W-fJCNhHHOBCM9V_cxZNJJgbcNkB-x7UDTY9Q=.png" alt="" /><p>NewPipe</p><span data-i18n="install">Install</span></div>
+          <div class="phone-tile"><img src="https://f-droid.org/repo/com.ichi2.anki/en-US/icon_VE0ysf8rdK-8bnOG2EmdljR6CgRc0tru3v1tCFCTy0c=.png" alt="" /><p>AnkiDroid</p><span data-i18n="install">Install</span></div>
+          <div class="phone-tile"><img src="https://f-droid.org/repo/org.wikipedia/en-US/icon_Z9wprwa6ZGVuIVGDvXIrqKTMPNP-9xliVcQ9RN9eOvs=.png" alt="" /><p>Wikipedia</p><span data-i18n="install">Install</span></div>
+          <div class="phone-tile"><img src="https://f-droid.org/repo/com.termux/en-US/icon_7jMZ7XD80oeucmGEaTwktIRZexLtGWvJfKdVD6Wu2SI=.png" alt="" /><p>Termux</p><span data-i18n="install">Install</span></div>
+          <div class="phone-tile"><img src="https://f-droid.org/repo/net.osmand.plus/en-US/icon_R5cswkpVpZLwTsPD855ukLX_czuOczFwZLn7pCxaB-k=.png" alt="" /><p>OsmAnd</p><span data-i18n="install">Install</span></div>
         </div>
       </div>
     </div>
@@ -229,28 +255,28 @@
 
 <section>
   <div class="wrap">
-    <h2>Kyun MABA App Store?</h2>
-    <p class="sub">Jo chahiye, sab kuch — bina kisi chakkar ke.</p>
+    <h2 data-i18n="whyTitle">Kyun MABA App Store?</h2>
+    <p class="sub" data-i18n="whySub">Jo chahiye, sab kuch — bina kisi chakkar ke.</p>
     <div class="features">
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z" /><path d="M3 8l9 5 9-5" /><path d="M12 13v8" /></svg></div>
-        <h3>4,700+ Free Apps</h3>
-        <p>Videos, maps, notes, files — har kaam ki app, bilkul free, koi chhupa charge nahi. Internet na ho tab bhi apps nazar aati hain.</p>
+        <h3 data-i18n="f1t">4,700+ Free Apps</h3>
+        <p data-i18n="f1b">Videos, maps, notes, files — har kaam ki app, bilkul free, koi chhupa charge nahi. Internet na ho tab bhi apps nazar aati hain.</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12" /><path d="M6 10l6 6 6-6" /><path d="M4 20h16" /></svg></div>
-        <h3>Play Store Jesa Install</h3>
-        <p>Download hote hue % dikhta hai, phir Install ka button — bilkul Play Store ki tarah, app ke andar hi.</p>
+        <h3 data-i18n="f2t">Play Store Jesa Install</h3>
+        <p data-i18n="f2b">Download hote hue % dikhta hai, phir Install ka button — bilkul Play Store ki tarah, app ke andar hi.</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-2.6-6.4" /><path d="M21 3v6h-6" /></svg></div>
-        <h3>In-App Updates</h3>
-        <p>Jab nayi update aaye, upar banner aa jata hai — "Update now" dabao aur ho gaya. Dobara download nahi karna.</p>
+        <h3 data-i18n="f3t">In-App Updates</h3>
+        <p data-i18n="f3b">Jab nayi update aaye, upar banner aa jata hai — "Update now" dabao aur ho gaya. Dobara download nahi karna.</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0116 0" /></svg></div>
-        <h3>Koi Account Nahi</h3>
-        <p>Na login, na password, na email. Download karo, kholo, aur apps install karna shuru karo.</p>
+        <h3 data-i18n="f4t">Koi Account Nahi</h3>
+        <p data-i18n="f4b">Na login, na password, na email. Download karo, kholo, aur apps install karna shuru karo.</p>
       </div>
     </div>
   </div>
@@ -258,23 +284,23 @@
 
 <section>
   <div class="wrap">
-    <h2>Install karna asaan hai</h2>
-    <p class="sub">Sirf 3 steps — 1 minute mein tayyar.</p>
+    <h2 data-i18n="stepsTitle">Install karna asaan hai</h2>
+    <p class="sub" data-i18n="stepsSub">Sirf 3 steps — 1 minute mein tayyar.</p>
     <div class="steps">
       <div class="step">
         <div class="num">1</div>
-        <h3>APK download karo</h3>
-        <p>Upar wala green button dabao. APK sirf 438 KB ki hai — secondon mein download ho jaye gi.</p>
+        <h3 data-i18n="s1t">APK download karo</h3>
+        <p data-i18n="s1b">Upar wala green button dabao. APK sirf 438 KB ki hai — secondon mein download ho jaye gi.</p>
       </div>
       <div class="step">
         <div class="num">2</div>
-        <h3>Install ki ijazat do</h3>
-        <p>Android pooche ga ke is source se install ki ijazat dein — "Allow" ya "Settings se on" kar do. Ye sirf pehli dafa hota hai.</p>
+        <h3 data-i18n="s2t">Install ki ijazat do</h3>
+        <p data-i18n="s2b">Android pooche ga ke is source se install ki ijazat dein — "Allow" ya "Settings se on" kar do. Ye sirf pehli dafa hota hai.</p>
       </div>
       <div class="step">
         <div class="num">3</div>
-        <h3>Kholo aur enjoy karo</h3>
-        <p>MABA App Store kholo — apps dhoondo, Install dabao, aur maze karo. Nayi updates khud aa jayen gi.</p>
+        <h3 data-i18n="s3t">Kholo aur enjoy karo</h3>
+        <p data-i18n="s3b">MABA App Store kholo — apps dhoondo, Install dabao, aur maze karo. Nayi updates khud aa jayen gi.</p>
       </div>
     </div>
   </div>
@@ -282,21 +308,21 @@
 
 <section>
   <div class="wrap">
-    <h2>Official App ki Pehchan</h2>
-    <p class="sub">Asli MABA App Store sirf yahin se milti hai.</p>
+    <h2 data-i18n="verifyTitle">Official App ki Pehchan</h2>
+    <p class="sub" data-i18n="verifySub">Asli MABA App Store sirf yahin se milti hai.</p>
     <div class="verify">
-      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" /><path d="M9 12l2 2 4-4" /></svg>Official Verification</h3>
-      <p>Sirf is website se download karo. File asli hai ya nahi, is ke SHA-256 hash se check karo — download ki hui APK ka hash bilkul yehi hona chahiye:</p>
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" /><path d="M9 12l2 2 4-4" /></svg><span data-i18n="verifyCard">Official Verification</span></h3>
+      <p data-i18n="verifyBody">Sirf is website se download karo. File asli hai ya nahi, is ke SHA-256 hash se check karo — download ki hui APK ka hash bilkul yehi hona chahiye:</p>
       <div class="hash-row">
         <code id="apk-hash">583e3d180db1ed7826a0e3082905fb07e29041fbfefc0092dd09db1931c17525</code>
-        <button class="copy-btn" type="button" id="copy-hash">Copy karo</button>
+        <button class="copy-btn" type="button" id="copy-hash" data-i18n="copy">Copy karo</button>
       </div>
       <div class="verify-meta">
-        <span>Version: <b>v1.4.6</b></span>
-        <span>Package: <b>com.maba.appstore</b></span>
-        <span>Size: <b>438 KB</b></span>
+        <span><span data-i18n="metaVersion">Version:</span> <b>v1.4.6</b></span>
+        <span><span data-i18n="metaPackage">Package:</span> <b>com.maba.appstore</b></span>
+        <span><span data-i18n="metaSize">Size:</span> <b>438 KB</b></span>
       </div>
-      <p class="signer">Signing certificate (SHA-256): <code>e1767b3a48da28c250a4c1575035f5282f8ed31eb19e4fda7afe75ebe54ec6f8</code><br />Har official update isi certificate se sign hoti hai — ye badal jaye to file asli nahi.</p>
+      <p class="signer"><span data-i18n="signerLabel">Signing certificate (SHA-256):</span> <code>e1767b3a48da28c250a4c1575035f5282f8ed31eb19e4fda7afe75ebe54ec6f8</code><br /><span data-i18n="signerNote">Har official update isi certificate se sign hoti hai — ye badal jaye to file asli nahi.</span></p>
     </div>
   </div>
 </section>
@@ -305,19 +331,124 @@
   <div class="wrap">
     <a class="dl-btn" href="maba-app-store.apk" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12" /><path d="M6 10l6 6 6-6" /><path d="M4 20h16" /></svg>
-      MABA App Store Download karo
+      <span data-i18n="ctaBtn">MABA App Store Download karo</span>
     </a>
-    <p>v1.4.6 &bull; 438 KB &bull; Android 7.0 ya us se upar</p>
+    <p>v1.4.6 &bull; 438 KB &bull; <span data-i18n="androidAbove">Android 7.0 ya us se upar</span></p>
   </div>
 </div>
 
 <footer>
   <div class="wrap">
     <span><strong>MABA TECH</strong> — MABA App Store</span>
-    <a href="https://maba-app-store-live.vercel.app/">Store website</a>
+    <a href="https://maba-app-store-live.vercel.app/" data-i18n="footerStore">Store website</a>
     <span class="right">v1.4.6 &bull; Dec 2026</span>
   </div>
 </footer>
+
+
+<script>
+  // Languages: 14 zubanain, auto-detect (country -> browser) + khud chunna.
+  (function () {
+    var LANGS = [{"code": "ur-roman", "native": "Roman Urdu", "english": "Roman Urdu", "rtl": false}, {"code": "ur", "native": "اردو", "english": "Urdu", "rtl": true}, {"code": "en", "native": "English", "english": "English", "rtl": false}, {"code": "hi", "native": "हिन्दी", "english": "Hindi", "rtl": false}, {"code": "ar", "native": "العربية", "english": "Arabic", "rtl": true}, {"code": "bn", "native": "বাংলা", "english": "Bengali", "rtl": false}, {"code": "ps", "native": "پښتو", "english": "Pashto", "rtl": true}, {"code": "tr", "native": "Türkçe", "english": "Turkish", "rtl": false}, {"code": "id", "native": "Bahasa Indonesia", "english": "Indonesian", "rtl": false}, {"code": "es", "native": "Español", "english": "Spanish", "rtl": false}, {"code": "pt", "native": "Português", "english": "Portuguese", "rtl": false}, {"code": "ru", "native": "Русский", "english": "Russian", "rtl": false}, {"code": "fr", "native": "Français", "english": "French", "rtl": false}, {"code": "de", "native": "Deutsch", "english": "German", "rtl": false}];
+    var COUNTRY_LANG = {"PK": "ur-roman", "IN": "hi", "SA": "ar", "AE": "ar", "EG": "ar", "QA": "ar", "KW": "ar", "IQ": "ar", "JO": "ar", "MA": "ar", "DZ": "ar", "BD": "bn", "AF": "ps", "TR": "tr", "ID": "id", "MY": "id", "ES": "es", "MX": "es", "AR": "es", "CO": "es", "PE": "es", "CL": "es", "BR": "pt", "PT": "pt", "RU": "ru", "BY": "ru", "KZ": "ru", "FR": "fr", "BE": "fr", "DE": "de", "AT": "de", "CH": "de"};
+    var DICTS = {"ur-roman":{"title":"MABA App Store — Apni App Store | APK Download","metaDesc":"MABA App Store — apni app store. 4,700+ free apps, Play Store jesa install, in-app updates. APK download karo, bilkul free.","winter":"Winter look","heroA":"Apni App Store.","heroB":"Bilkul Free.","tagline":"4,700+ free apps — seedha apne phone par. Play Store jesa install, in-app updates, aur koi account banane ki zaroorat nahi.","dlBtn":"APK Download karo","freeAlways":"Free, hamesha","storeLink":"Store website dekho →","phoneSearch":"Apps search karo…","phoneUpdate":"New update available","phoneUpdateBtn":"Update now","install":"Install","whyTitle":"Kyun MABA App Store?","whySub":"Jo chahiye, sab kuch — bina kisi chakkar ke.","f1t":"4,700+ Free Apps","f1b":"Videos, maps, notes, files — har kaam ki app, bilkul free, koi chhupa charge nahi. Internet na ho tab bhi apps nazar aati hain.","f2t":"Play Store Jesa Install","f2b":"Download hote hue % dikhta hai, phir Install ka button — bilkul Play Store ki tarah, app ke andar hi.","f3t":"In-App Updates","f3b":"Jab nayi update aaye, upar banner aa jata hai — \"Update now\" dabao aur ho gaya. Dobara download nahi karna.","f4t":"Koi Account Nahi","f4b":"Na login, na password, na email. Download karo, kholo, aur apps install karna shuru karo.","stepsTitle":"Install karna asaan hai","stepsSub":"Sirf 3 steps — 1 minute mein tayyar.","s1t":"APK download karo","s1b":"Upar wala green button dabao. APK sirf 438 KB ki hai — secondon mein download ho jaye gi.","s2t":"Install ki ijazat do","s2b":"Android pooche ga ke is source se install ki ijazat dein — \"Allow\" ya \"Settings se on\" kar do. Ye sirf pehli dafa hota hai.","s3t":"Kholo aur enjoy karo","s3b":"MABA App Store kholo — apps dhoondo, Install dabao, aur maze karo. Nayi updates khud aa jayen gi.","verifyTitle":"Official App ki Pehchan","verifySub":"Asli MABA App Store sirf yahin se milti hai.","verifyCard":"Official Verification","verifyBody":"Sirf is website se download karo. File asli hai ya nahi, is ke SHA-256 hash se check karo — download ki hui APK ka hash bilkul yehi hona chahiye:","copy":"Copy karo","copied":"Copy ho gaya","metaVersion":"Version:","metaPackage":"Package:","metaSize":"Size:","signerLabel":"Signing certificate (SHA-256):","signerNote":"Har official update isi certificate se sign hoti hai — ye badal jaye to file asli nahi.","ctaBtn":"MABA App Store Download karo","androidAbove":"Android 7.0 ya us se upar","footerStore":"Store website","langLabel":"Zuban / Language"},"ur":{"title":"MABA App Store — اپنی ایپ اسٹور | APK ڈاؤن لوڈ","metaDesc":"MABA App Store — اپنی ایپ اسٹور۔ 4,700+ مفت ایپس، Play Store جیسا انسٹال، ایپ کے اندر اپڈیٹس۔ APK ڈاؤن لوڈ کریں، بالکل مفت۔","winter":"سرمائی لک","heroA":"اپنی ایپ اسٹور۔","heroB":"بالکل مفت۔","tagline":"4,700+ مفت ایپس — سیدھا آپ کے فون پر۔ Play Store جیسا انسٹال، ایپ کے اندر اپڈیٹس، اور اکاؤنٹ بنانے کی کوئی ضرورت نہیں۔","dlBtn":"APK ڈاؤن لوڈ کریں","freeAlways":"مفت، ہمیشہ","storeLink":"اسٹور ویب سائٹ دیکھیں ←","phoneSearch":"ایپس تلاش کریں…","phoneUpdate":"نئی اپڈیٹ دستیاب ہے","phoneUpdateBtn":"ابھی اپڈیٹ کریں","install":"انسٹال","whyTitle":"MABA App Store کیوں؟","whySub":"جو چاہیے، سب کچھ — بغیر کسی چکر کے۔","f1t":"4,700+ مفت ایپس","f1b":"ویڈیوز، نقشے، نوٹس، فائلیں — ہر کام کی ایپ، بالکل مفت، کوئی چھپا چارج نہیں۔ انٹرنیٹ نہ ہو تب بھی ایپس نظر آتی ہیں۔","f2t":"Play Store جیسا انسٹال","f2b":"ڈاؤن لوڈ ہوتے ہوئے % نظر آتا ہے، پھر انسٹال کا بٹن — بالکل Play Store کی طرح، ایپ کے اندر ہی۔","f3t":"ایپ کے اندر اپڈیٹس","f3b":"جب نئی اپڈیٹ آئے، اوپر بینر آ جاتا ہے — \"ابھی اپڈیٹ کریں\" دبائیں اور ہو گیا۔ دوبارہ ڈاؤن لوڈ نہیں کرنا۔","f4t":"کوئی اکاؤنٹ نہیں","f4b":"نہ لاگ ان، نہ پاس ورڈ، نہ ای میل۔ ڈاؤن لوڈ کریں، کھولیں، اور ایپس انسٹال کرنا شروع کریں۔","stepsTitle":"انسٹال کرنا آسان ہے","stepsSub":"صرف 3 مراحل — 1 منٹ میں تیار۔","s1t":"APK ڈاؤن لوڈ کریں","s1b":"اوپر والا سبز بٹن دبائیں۔ APK صرف 438 KB کی ہے — سیکنڈوں میں ڈاؤن لوڈ ہو جائے گی۔","s2t":"انسٹال کی اجازت دیں","s2b":"Android پوچھے گا کہ اس ذریعے سے انسٹال کی اجازت دیں — \"Allow\" دبائیں یا Settings سے آن کر دیں۔ یہ صرف پہلی دفعہ ہوتا ہے۔","s3t":"کھولیں اور مزے کریں","s3b":"MABA App Store کھولیں — ایپس ڈھونڈیں، انسٹال دبائیں، اور مزے کریں۔ نئی اپڈیٹس خود آ جائیں گی۔","verifyTitle":"اصل ایپ کی پہچان","verifySub":"اصل MABA App Store صرف یہیں سے ملتی ہے۔","verifyCard":"سرکاری تصدیق","verifyBody":"صرف اس ویب سائٹ سے ڈاؤن لوڈ کریں۔ فائل اصل ہے یا نہیں، اس کے SHA-256 ہیش سے چیک کریں — ڈاؤن لوڈ کی ہوئی APK کا ہیش بالکل یہی ہونا چاہیے:","copy":"کاپی کریں","copied":"کاپی ہو گیا","metaVersion":"ورژن:","metaPackage":"پیکیج:","metaSize":"سائز:","signerLabel":"سائننگ سرٹیفکیٹ (SHA-256):","signerNote":"ہر سرکاری اپڈیٹ اسی سرٹیفکیٹ سے سائن ہوتی ہے — یہ بدل جائے تو فائل اصل نہیں۔","ctaBtn":"MABA App Store ڈاؤن لوڈ کریں","androidAbove":"Android 7.0 یا اس سے اوپر","footerStore":"اسٹور ویب سائٹ","langLabel":"زبان"},"en":{"title":"MABA App Store — Your Own App Store | APK Download","metaDesc":"MABA App Store — your own app store. 4,700+ free apps, Play Store-like install, in-app updates. Download the APK, completely free.","winter":"Winter look","heroA":"Your Own App Store.","heroB":"Completely Free.","tagline":"4,700+ free apps — right on your phone. Play Store-like install, in-app updates, and no account needed.","dlBtn":"Download APK","freeAlways":"Free, always","storeLink":"Visit the store website →","phoneSearch":"Search apps…","phoneUpdate":"New update available","phoneUpdateBtn":"Update now","install":"Install","whyTitle":"Why MABA App Store?","whySub":"Everything you need — without any hassle.","f1t":"4,700+ Free Apps","f1b":"Videos, maps, notes, files — an app for every task, completely free, no hidden charges. Apps stay visible even without internet.","f2t":"Play Store-Like Install","f2b":"See the % while downloading, then the Install button — just like the Play Store, right inside the app.","f3t":"In-App Updates","f3b":"When a new update arrives, a banner appears at the top — tap \"Update now\" and done. No need to download again.","f4t":"No Account Needed","f4b":"No login, no password, no email. Download, open, and start installing apps.","stepsTitle":"Installing is easy","stepsSub":"Just 3 steps — ready in 1 minute.","s1t":"Download the APK","s1b":"Tap the green button above. The APK is only 438 KB — it downloads in seconds.","s2t":"Allow installation","s2b":"Android will ask for permission to install from this source — tap \"Allow\" or turn it on in Settings. This only happens the first time.","s3t":"Open and enjoy","s3b":"Open MABA App Store — find apps, tap Install, and enjoy. New updates arrive on their own.","verifyTitle":"Recognizing the Official App","verifySub":"The real MABA App Store is only available here.","verifyCard":"Official Verification","verifyBody":"Download only from this website. Check whether the file is genuine with its SHA-256 hash — the downloaded APK's hash must be exactly this:","copy":"Copy","copied":"Copied","metaVersion":"Version:","metaPackage":"Package:","metaSize":"Size:","signerLabel":"Signing certificate (SHA-256):","signerNote":"Every official update is signed with this certificate — if it changes, the file is not genuine.","ctaBtn":"Download MABA App Store","androidAbove":"Android 7.0 or above","footerStore":"Store website","langLabel":"Language"},"hi":{"title":"MABA App Store — आपका अपना ऐप स्टोर | APK डाउनलोड","metaDesc":"MABA App Store — आपका अपना ऐप स्टोर। 4,700+ मुफ़्त ऐप्स, Play Store जैसा इंस्टॉल, ऐप के अंदर अपडेट। APK डाउनलोड करें, बिल्कुल मुफ़्त।","winter":"विंटर लुक","heroA":"आपका अपना ऐप स्टोर।","heroB":"बिल्कुल मुफ़्त।","tagline":"4,700+ मुफ़्त ऐप्स — सीधे आपके फ़ोन पर। Play Store जैसा इंस्टॉल, ऐप के अंदर अपडेट, और अकाउंट बनाने की कोई ज़रूरत नहीं।","dlBtn":"APK डाउनलोड करें","freeAlways":"मुफ़्त, हमेशा","storeLink":"स्टोर वेबसाइट देखें →","phoneSearch":"ऐप्स खोजें…","phoneUpdate":"नया अपडेट उपलब्ध है","phoneUpdateBtn":"अभी अपडेट करें","install":"इंस्टॉल","whyTitle":"MABA App Store क्यों?","whySub":"जो चाहिए, सब कुछ — बिना किसी झंझट के।","f1t":"4,700+ मुफ़्त ऐप्स","f1b":"वीडियो, मैप, नोट्स, फ़ाइलें — हर काम का ऐप, बिल्कुल मुफ़्त, कोई छिपा चार्ज नहीं। इंटरनेट न हो तब भी ऐप्स दिखते हैं।","f2t":"Play Store जैसा इंस्टॉल","f2b":"डाउनलोड होते हुए % दिखता है, फिर इंस्टॉल बटन — बिल्कुल Play Store की तरह, ऐप के अंदर ही।","f3t":"ऐप के अंदर अपडेट","f3b":"जब नया अपडेट आए, ऊपर बैनर आ जाता है — \"अभी अपडेट करें\" दबाएँ और हो गया। दोबारा डाउनलोड नहीं करना।","f4t":"कोई अकाउंट नहीं","f4b":"न लॉगिन, न पासवर्ड, न ईमेल। डाउनलोड करें, खोलें, और ऐप्स इंस्टॉल करना शुरू करें।","stepsTitle":"इंस्टॉल करना आसान है","stepsSub":"सिर्फ़ 3 स्टेप — 1 मिनट में तैयार।","s1t":"APK डाउनलोड करें","s1b":"ऊपर वाला हरा बटन दबाएँ। APK सिर्फ़ 438 KB की है — सेकंडों में डाउनलोड हो जाएगी।","s2t":"इंस्टॉल की अनुमति दें","s2b":"Android पूछेगा कि इस सोर्स से इंस्टॉल की अनुमति दें — \"Allow\" दबाएँ या Settings से ऑन कर दें। यह सिर्फ़ पहली बार होता है।","s3t":"खोलें और मज़े करें","s3b":"MABA App Store खोलें — ऐप्स खोजें, इंस्टॉल दबाएँ, और मज़े करें। नए अपडेट खुद आ जाएँगे।","verifyTitle":"असली ऐप की पहचान","verifySub":"असली MABA App Store सिर्फ़ यहीं से मिलता है।","verifyCard":"आधिकारिक सत्यापन","verifyBody":"सिर्फ़ इस वेबसाइट से डाउनलोड करें। फ़ाइल असली है या नहीं, इसके SHA-256 हैश से जाँचें — डाउनलोड किए APK का हैश बिल्कुल यही होना चाहिए:","copy":"कॉपी करें","copied":"कॉपी हो गया","metaVersion":"वर्ज़न:","metaPackage":"पैकेज:","metaSize":"आकार:","signerLabel":"साइनिंग सर्टिफ़िकेट (SHA-256):","signerNote":"हर आधिकारिक अपडेट इसी सर्टिफ़िकेट से साइन होता है — यह बदल जाए तो फ़ाइल असली नहीं।","ctaBtn":"MABA App Store डाउनलोड करें","androidAbove":"Android 7.0 या उससे ऊपर","footerStore":"स्टोर वेबसाइट","langLabel":"भाषा"},"ar":{"title":"MABA App Store — متجر تطبيقاتك الخاص | تنزيل APK","metaDesc":"MABA App Store — متجر تطبيقاتك الخاص. أكثر من 4,700 تطبيق مجاني، تثبيت مثل Play Store، تحديثات داخل التطبيق. نزّل APK مجانًا تمامًا.","winter":"مظهر شتوي","heroA":"متجر تطبيقاتك الخاص.","heroB":"مجاني تمامًا.","tagline":"أكثر من 4,700 تطبيق مجاني — مباشرة على هاتفك. تثبيت مثل Play Store، تحديثات داخل التطبيق، ولا حاجة لإنشاء حساب.","dlBtn":"تنزيل APK","freeAlways":"مجاني، دائمًا","storeLink":"زيارة موقع المتجر ←","phoneSearch":"ابحث عن التطبيقات…","phoneUpdate":"تحديث جديد متاح","phoneUpdateBtn":"حدّث الآن","install":"تثبيت","whyTitle":"لماذا MABA App Store؟","whySub":"كل ما تحتاجه — دون أي عناء.","f1t":"أكثر من 4,700 تطبيق مجاني","f1b":"فيديوهات وخرائط وملاحظات وملفات — تطبيق لكل مهمة، مجاني تمامًا، بلا رسوم خفية. التطبيقات تظهر حتى بدون إنترنت.","f2t":"تثبيت مثل Play Store","f2b":"ترى النسبة % أثناء التنزيل، ثم زر التثبيت — تمامًا مثل Play Store، داخل التطبيق نفسه.","f3t":"تحديثات داخل التطبيق","f3b":"عند وصول تحديث جديد، يظهر شريط في الأعلى — اضغط \"حدّث الآن\" وانتهى. لا حاجة للتنزيل مرة أخرى.","f4t":"بدون حساب","f4b":"لا تسجيل دخول، لا كلمة مرور، لا بريد إلكتروني. نزّل وافتح وابدأ تثبيت التطبيقات.","stepsTitle":"التثبيت سهل","stepsSub":"3 خطوات فقط — جاهز في دقيقة واحدة.","s1t":"نزّل APK","s1b":"اضغط الزر الأخضر في الأعلى. حجم APK فقط 438 KB — يُنزَّل في ثوانٍ.","s2t":"اسمح بالتثبيت","s2b":"سيسألك Android عن السماح بالتثبيت من هذا المصدر — اضغط \"Allow\" أو فعّله من الإعدادات. يحدث هذا أول مرة فقط.","s3t":"افتح واستمتع","s3b":"افتح MABA App Store — ابحث عن التطبيقات، اضغط تثبيت، واستمتع. التحديثات الجديدة تصل تلقائيًا.","verifyTitle":"التعرف على التطبيق الرسمي","verifySub":"MABA App Store الحقيقي متاح هنا فقط.","verifyCard":"التحقق الرسمي","verifyBody":"نزّل من هذا الموقع فقط. تحقق من أصالة الملف عبر بصمة SHA-256 — يجب أن تكون بصمة APK المنزَّل هي هذه تمامًا:","copy":"نسخ","copied":"تم النسخ","metaVersion":"الإصدار:","metaPackage":"الحزمة:","metaSize":"الحجم:","signerLabel":"شهادة التوقيع (SHA-256):","signerNote":"كل تحديث رسمي موقَّع بهذه الشهادة — إن تغيّرت فالملف ليس أصليًا.","ctaBtn":"تنزيل MABA App Store","androidAbove":"Android 7.0 أو أحدث","footerStore":"موقع المتجر","langLabel":"اللغة"},"bn":{"title":"MABA App Store — আপনার নিজের অ্যাপ স্টোর | APK ডাউনলোড","metaDesc":"MABA App Store — আপনার নিজের অ্যাপ স্টোর। 4,700+ ফ্রি অ্যাপ, Play Store-এর মতো ইনস্টল, অ্যাপের ভিতরেই আপডেট। APK ডাউনলোড করুন, সম্পূর্ণ ফ্রি।","winter":"শীতের লুক","heroA":"আপনার নিজের অ্যাপ স্টোর।","heroB":"সম্পূর্ণ ফ্রি।","tagline":"4,700+ ফ্রি অ্যাপ — সরাসরি আপনার ফোনে। Play Store-এর মতো ইনস্টল, অ্যাপের ভিতরেই আপডেট, আর অ্যাকাউন্ট খোলার কোনো দরকার নেই।","dlBtn":"APK ডাউনলোড করুন","freeAlways":"ফ্রি, সবসময়","storeLink":"স্টোর ওয়েবসাইট দেখুন →","phoneSearch":"অ্যাপ খুঁজুন…","phoneUpdate":"নতুন আপডেট এসেছে","phoneUpdateBtn":"এখনই আপডেট করুন","install":"ইনস্টল","whyTitle":"কেন MABA App Store?","whySub":"যা দরকার, সবকিছু — কোনো ঝামেলা ছাড়াই।","f1t":"4,700+ ফ্রি অ্যাপ","f1b":"ভিডিও, ম্যাপ, নোট, ফাইল — প্রতিটি কাজের অ্যাপ, সম্পূর্ণ ফ্রি, কোনো লুকানো চার্জ নেই। ইন্টারনেট না থাকলেও অ্যাপ দেখা যায়।","f2t":"Play Store-এর মতো ইনস্টল","f2b":"ডাউনলোডের সময় % দেখা যায়, তারপর ইনস্টল বাটন — ঠিক Play Store-এর মতো, অ্যাপের ভিতরেই।","f3t":"অ্যাপের ভিতরে আপডেট","f3b":"নতুন আপডেট এলে উপরে ব্যানার আসে — \"এখনই আপডেট করুন\" চাপুন, হয়ে গেল। আবার ডাউনলোড করতে হয় না।","f4t":"কোনো অ্যাকাউন্ট নয়","f4b":"লগইন নেই, পাসওয়ার্ড নেই, ইমেইল নেই। ডাউনলোড করুন, খুলুন, আর অ্যাপ ইনস্টল শুরু করুন।","stepsTitle":"ইনস্টল করা সহজ","stepsSub":"মাত্র 3 ধাপ — 1 মিনিটে তৈরি।","s1t":"APK ডাউনলোড করুন","s1b":"উপরের সবুজ বাটন চাপুন। APK মাত্র 438 KB — কয়েক সেকেন্ডে ডাউনলোড হয়ে যাবে।","s2t":"ইনস্টলের অনুমতি দিন","s2b":"Android জিজ্ঞেস করবে এই সোর্স থেকে ইনস্টলের অনুমতি দিতে — \"Allow\" চাপুন বা Settings থেকে চালু করুন। এটি শুধু প্রথমবার হয়।","s3t":"খুলুন আর উপভোগ করুন","s3b":"MABA App Store খুলুন — অ্যাপ খুঁজুন, ইনস্টল চাপুন, আর উপভোগ করুন। নতুন আপডেট নিজে নিজেই আসবে।","verifyTitle":"আসল অ্যাপ চেনা","verifySub":"আসল MABA App Store শুধু এখান থেকেই পাওয়া যায়।","verifyCard":"অফিসিয়াল যাচাই","verifyBody":"শুধু এই ওয়েবসাইট থেকে ডাউনলোড করুন। ফাইল আসল কিনা SHA-256 হ্যাশ দিয়ে যাচাই করুন — ডাউনলোড করা APK-এর হ্যাশ ঠিক এটাই হতে হবে:","copy":"কপি করুন","copied":"কপি হয়েছে","metaVersion":"ভার্সন:","metaPackage":"প্যাকেজ:","metaSize":"আকার:","signerLabel":"সাইনিং সার্টিফিকেট (SHA-256):","signerNote":"প্রতিটি অফিসিয়াল আপডেট এই সার্টিফিকেট দিয়েই সাইন হয় — এটি বদলে গেলে ফাইল আসল নয়।","ctaBtn":"MABA App Store ডাউনলোড করুন","androidAbove":"Android 7.0 বা তার উপরে","footerStore":"স্টোর ওয়েবসাইট","langLabel":"ভাষা"},"ps":{"title":"MABA App Store — ستاسو خپل اپ سټور | APK ډاونلوډ","metaDesc":"MABA App Store — ستاسو خپل اپ سټور. 4,700+ وړیا اپونه، د Play Store په څېر نصب، په اپ کې دننه تازه کول. APK ډاونلوډ کړئ، بالکل وړیا.","winter":"ژمنی بڼه","heroA":"ستاسو خپل اپ سټور.","heroB":"بالکل وړیا.","tagline":"4,700+ وړیا اپونه — مستقیم ستاسو په موبایل کې. د Play Store په څېر نصب، په اپ کې دننه تازه کول، او حساب جوړولو ته اړتیا نشته.","dlBtn":"APK ډاونلوډ کړئ","freeAlways":"وړیا، تل","storeLink":"د سټور ویب پاڼه وګورئ ←","phoneSearch":"اپونه ولټوئ…","phoneUpdate":"نوی تازه کول شته","phoneUpdateBtn":"اوس تازه کړئ","install":"نصب کړئ","whyTitle":"ولې MABA App Store؟","whySub":"هر څه چې اړتیا لرئ — بې له کومې ستونزې.","f1t":"4,700+ وړیا اپونه","f1b":"ویډیوګانې، نقشې، یادښتونه، فایلونه — د هر کار لپاره اپ، بالکل وړیا، پټ لګښت نشته. انټرنېټ نه وي هم اپونه ښکاري.","f2t":"د Play Store په څېر نصب","f2b":"د ډاونلوډ پر مهال % ښکاري، بیا د نصب تڼۍ — بالکل د Play Store په څېر، په اپ کې دننه.","f3t":"په اپ کې دننه تازه کول","f3b":"کله چې نوی تازه کول راشي، پورته بینر راځي — \"اوس تازه کړئ\" کېکاږئ او وشو. بیا ډاونلوډ ته اړتیا نشته.","f4t":"حساب ته اړتیا نشته","f4b":"نه ننوتل، نه پټنوم، نه برېښنالیک. ډاونلوډ کړئ، پرانیزئ، او د اپونو نصب پیل کړئ.","stepsTitle":"نصب اسانه دی","stepsSub":"یوازې 3 ګامونه — په 1 دقیقه کې چمتو.","s1t":"APK ډاونلوډ کړئ","s1b":"پورته شنه تڼۍ کېکاږئ. APK یوازې 438 KB دی — په ثانیو کې ډاونلوډ کېږي.","s2t":"د نصب اجازه ورکړئ","s2b":"Android به وپوښتي چې له دې سرچینې نصب ته اجازه ورکړئ — \"Allow\" کېکاږئ یا له Settings څخه یې چالان کړئ. دا یوازې لومړی ځل کېږي.","s3t":"پرانیزئ او خوند واخلئ","s3b":"MABA App Store پرانیزئ — اپونه ولټوئ، نصب کېکاږئ، او خوند واخلئ. نوي تازه کول پخپله راځي.","verifyTitle":"د اصلي اپ پېژندنه","verifySub":"اصلي MABA App Store یوازې له همدې ځایه ترلاسه کېږي.","verifyCard":"رسمي تصدیق","verifyBody":"یوازې له دې ویب پاڼې ډاونلوډ کړئ. فایل اصلي دی که نه، د SHA-256 هېش په واسطه وګورئ — د ډاونلوډ شوي APK هېش باید بالکل همدا وي:","copy":"کاپي کړئ","copied":"کاپي شو","metaVersion":"نسخه:","metaPackage":"پیکج:","metaSize":"اندازه:","signerLabel":"د لاسلیک سند (SHA-256):","signerNote":"هر رسمي تازه کول په همدې سند لاسلیک کېږي — که بدل شي، فایل اصلي نه دی.","ctaBtn":"MABA App Store ډاونلوډ کړئ","androidAbove":"Android 7.0 یا پورته","footerStore":"د سټور ویب پاڼه","langLabel":"ژبه"},"tr":{"title":"MABA App Store — Kendi Uygulama Mağazan | APK İndir","metaDesc":"MABA App Store — kendi uygulama mağazan. 4.700+ ücretsiz uygulama, Play Store benzeri kurulum, uygulama içi güncellemeler. APK'yı indir, tamamen ücretsiz.","winter":"Kış görünümü","heroA":"Kendi Uygulama Mağazan.","heroB":"Tamamen Ücretsiz.","tagline":"4.700+ ücretsiz uygulama — doğrudan telefonunda. Play Store benzeri kurulum, uygulama içi güncellemeler ve hesap açmaya gerek yok.","dlBtn":"APK İndir","freeAlways":"Ücretsiz, her zaman","storeLink":"Mağaza sitesini gör →","phoneSearch":"Uygulama ara…","phoneUpdate":"Yeni güncelleme var","phoneUpdateBtn":"Şimdi güncelle","install":"Kur","whyTitle":"Neden MABA App Store?","whySub":"İhtiyacın olan her şey — hiç uğraşmadan.","f1t":"4.700+ Ücretsiz Uygulama","f1b":"Videolar, haritalar, notlar, dosyalar — her iş için uygulama, tamamen ücretsiz, gizli ücret yok. İnternet olmasa bile uygulamalar görünür.","f2t":"Play Store Benzeri Kurulum","f2b":"İndirirken % görünür, sonra Kur düğmesi — tıpkı Play Store gibi, uygulamanın içinde.","f3t":"Uygulama İçi Güncellemeler","f3b":"Yeni güncelleme gelince üstte bir banner çıkar — \"Şimdi güncelle\"ye bas, bitti. Tekrar indirmeye gerek yok.","f4t":"Hesap Gerekmez","f4b":"Giriş yok, parola yok, e-posta yok. İndir, aç ve uygulama kurmaya başla.","stepsTitle":"Kurulum kolay","stepsSub":"Sadece 3 adım — 1 dakikada hazır.","s1t":"APK'yı indir","s1b":"Yukarıdaki yeşil düğmeye bas. APK sadece 438 KB — saniyeler içinde iner.","s2t":"Kuruluma izin ver","s2b":"Android, bu kaynaktan kuruluma izin vermeni isteyecek — \"Allow\"a bas ya da Ayarlar'dan aç. Bu sadece ilk sefer olur.","s3t":"Aç ve keyfine bak","s3b":"MABA App Store'u aç — uygulamaları bul, Kur'a bas ve keyfine bak. Yeni güncellemeler kendiliğinden gelir.","verifyTitle":"Resmi Uygulamayı Tanıma","verifySub":"Gerçek MABA App Store sadece buradan alınır.","verifyCard":"Resmi Doğrulama","verifyBody":"Sadece bu siteden indir. Dosyanın gerçek olup olmadığını SHA-256 özetiyle kontrol et — indirilen APK'nın özeti tam olarak bu olmalı:","copy":"Kopyala","copied":"Kopyalandı","metaVersion":"Sürüm:","metaPackage":"Paket:","metaSize":"Boyut:","signerLabel":"İmzalama sertifikası (SHA-256):","signerNote":"Her resmi güncelleme bu sertifikayla imzalanır — değişirse dosya gerçek değildir.","ctaBtn":"MABA App Store İndir","androidAbove":"Android 7.0 veya üzeri","footerStore":"Mağaza sitesi","langLabel":"Dil"},"id":{"title":"MABA App Store — Toko Aplikasi Milikmu | Unduh APK","metaDesc":"MABA App Store — toko aplikasi milikmu. 4.700+ aplikasi gratis, instal seperti Play Store, pembaruan di dalam aplikasi. Unduh APK, sepenuhnya gratis.","winter":"Tampilan musim dingin","heroA":"Toko Aplikasi Milikmu.","heroB":"Sepenuhnya Gratis.","tagline":"4.700+ aplikasi gratis — langsung di ponselmu. Instal seperti Play Store, pembaruan di dalam aplikasi, dan tanpa perlu membuat akun.","dlBtn":"Unduh APK","freeAlways":"Gratis, selalu","storeLink":"Lihat situs toko →","phoneSearch":"Cari aplikasi…","phoneUpdate":"Pembaruan baru tersedia","phoneUpdateBtn":"Perbarui sekarang","install":"Instal","whyTitle":"Kenapa MABA App Store?","whySub":"Semua yang kamu butuhkan — tanpa ribet.","f1t":"4.700+ Aplikasi Gratis","f1b":"Video, peta, catatan, file — aplikasi untuk setiap keperluan, sepenuhnya gratis, tanpa biaya tersembunyi. Aplikasi tetap terlihat meski tanpa internet.","f2t":"Instal Seperti Play Store","f2b":"Lihat % saat mengunduh, lalu tombol Instal — persis seperti Play Store, di dalam aplikasi.","f3t":"Pembaruan di Dalam Aplikasi","f3b":"Saat pembaruan baru tiba, banner muncul di atas — ketuk \"Perbarui sekarang\" dan selesai. Tidak perlu unduh lagi.","f4t":"Tanpa Akun","f4b":"Tanpa login, tanpa kata sandi, tanpa email. Unduh, buka, dan mulai instal aplikasi.","stepsTitle":"Instal itu mudah","stepsSub":"Hanya 3 langkah — siap dalam 1 menit.","s1t":"Unduh APK","s1b":"Ketuk tombol hijau di atas. APK hanya 438 KB — terunduh dalam hitungan detik.","s2t":"Izinkan instalasi","s2b":"Android akan meminta izin instal dari sumber ini — ketuk \"Allow\" atau aktifkan di Pengaturan. Ini hanya sekali di awal.","s3t":"Buka dan nikmati","s3b":"Buka MABA App Store — cari aplikasi, ketuk Instal, dan nikmati. Pembaruan baru datang sendiri.","verifyTitle":"Mengenali Aplikasi Resmi","verifySub":"MABA App Store asli hanya tersedia di sini.","verifyCard":"Verifikasi Resmi","verifyBody":"Unduh hanya dari situs ini. Periksa keaslian file dengan hash SHA-256 — hash APK yang diunduh harus persis ini:","copy":"Salin","copied":"Tersalin","metaVersion":"Versi:","metaPackage":"Paket:","metaSize":"Ukuran:","signerLabel":"Sertifikat penandatanganan (SHA-256):","signerNote":"Setiap pembaruan resmi ditandatangani dengan sertifikat ini — jika berubah, file tidak asli.","ctaBtn":"Unduh MABA App Store","androidAbove":"Android 7.0 atau lebih baru","footerStore":"Situs toko","langLabel":"Bahasa"},"es":{"title":"MABA App Store — Tu propia tienda de apps | Descargar APK","metaDesc":"MABA App Store — tu propia tienda de apps. Más de 4.700 apps gratis, instalación como Play Store, actualizaciones dentro de la app. Descarga el APK, totalmente gratis.","winter":"Aspecto invernal","heroA":"Tu propia tienda de apps.","heroB":"Totalmente gratis.","tagline":"Más de 4.700 apps gratis — directo en tu teléfono. Instalación como Play Store, actualizaciones dentro de la app y sin necesidad de cuenta.","dlBtn":"Descargar APK","freeAlways":"Gratis, siempre","storeLink":"Ver el sitio de la tienda →","phoneSearch":"Buscar apps…","phoneUpdate":"Nueva actualización disponible","phoneUpdateBtn":"Actualizar ahora","install":"Instalar","whyTitle":"¿Por qué MABA App Store?","whySub":"Todo lo que necesitas — sin complicaciones.","f1t":"Más de 4.700 apps gratis","f1b":"Videos, mapas, notas, archivos — una app para cada tarea, totalmente gratis, sin cargos ocultos. Las apps se ven incluso sin internet.","f2t":"Instalación como Play Store","f2b":"Ves el % al descargar y luego el botón Instalar — igual que Play Store, dentro de la app.","f3t":"Actualizaciones en la app","f3b":"Cuando llega una actualización, aparece un aviso arriba — toca \"Actualizar ahora\" y listo. No hace falta descargar de nuevo.","f4t":"Sin cuenta","f4b":"Sin inicio de sesión, sin contraseña, sin correo. Descarga, abre y empieza a instalar apps.","stepsTitle":"Instalar es fácil","stepsSub":"Solo 3 pasos — listo en 1 minuto.","s1t":"Descarga el APK","s1b":"Toca el botón verde de arriba. El APK pesa solo 438 KB — se descarga en segundos.","s2t":"Permite la instalación","s2b":"Android pedirá permiso para instalar desde esta fuente — toca \"Allow\" o actívalo en Ajustes. Solo ocurre la primera vez.","s3t":"Abre y disfruta","s3b":"Abre MABA App Store — busca apps, toca Instalar y disfruta. Las actualizaciones llegan solas.","verifyTitle":"Reconocer la app oficial","verifySub":"El MABA App Store auténtico solo está aquí.","verifyCard":"Verificación oficial","verifyBody":"Descarga solo desde este sitio. Comprueba si el archivo es auténtico con su hash SHA-256 — el hash del APK descargado debe ser exactamente este:","copy":"Copiar","copied":"Copiado","metaVersion":"Versión:","metaPackage":"Paquete:","metaSize":"Tamaño:","signerLabel":"Certificado de firma (SHA-256):","signerNote":"Toda actualización oficial se firma con este certificado — si cambia, el archivo no es auténtico.","ctaBtn":"Descargar MABA App Store","androidAbove":"Android 7.0 o superior","footerStore":"Sitio de la tienda","langLabel":"Idioma"},"pt":{"title":"MABA App Store — Sua própria loja de apps | Baixar APK","metaDesc":"MABA App Store — sua própria loja de apps. Mais de 4.700 apps grátis, instalação como a Play Store, atualizações dentro do app. Baixe o APK, totalmente grátis.","winter":"Visual de inverno","heroA":"Sua própria loja de apps.","heroB":"Totalmente grátis.","tagline":"Mais de 4.700 apps grátis — direto no seu celular. Instalação como a Play Store, atualizações dentro do app e sem precisar de conta.","dlBtn":"Baixar APK","freeAlways":"Grátis, sempre","storeLink":"Ver o site da loja →","phoneSearch":"Buscar apps…","phoneUpdate":"Nova atualização disponível","phoneUpdateBtn":"Atualizar agora","install":"Instalar","whyTitle":"Por que MABA App Store?","whySub":"Tudo o que você precisa — sem complicação.","f1t":"Mais de 4.700 apps grátis","f1b":"Vídeos, mapas, notas, arquivos — um app para cada tarefa, totalmente grátis, sem taxas escondidas. Os apps aparecem mesmo sem internet.","f2t":"Instalação como a Play Store","f2b":"Veja a % ao baixar e depois o botão Instalar — igual à Play Store, dentro do app.","f3t":"Atualizações no app","f3b":"Quando chega uma atualização, um aviso aparece no topo — toque em \"Atualizar agora\" e pronto. Não precisa baixar de novo.","f4t":"Sem conta","f4b":"Sem login, sem senha, sem e-mail. Baixe, abra e comece a instalar apps.","stepsTitle":"Instalar é fácil","stepsSub":"Apenas 3 passos — pronto em 1 minuto.","s1t":"Baixe o APK","s1b":"Toque no botão verde acima. O APK tem só 438 KB — baixa em segundos.","s2t":"Permita a instalação","s2b":"O Android pedirá permissão para instalar desta fonte — toque em \"Allow\" ou ative nas Configurações. Só acontece na primeira vez.","s3t":"Abra e aproveite","s3b":"Abra o MABA App Store — encontre apps, toque em Instalar e aproveite. As atualizações chegam sozinhas.","verifyTitle":"Reconhecer o app oficial","verifySub":"O MABA App Store verdadeiro só está aqui.","verifyCard":"Verificação oficial","verifyBody":"Baixe apenas deste site. Verifique se o arquivo é autêntico pelo hash SHA-256 — o hash do APK baixado deve ser exatamente este:","copy":"Copiar","copied":"Copiado","metaVersion":"Versão:","metaPackage":"Pacote:","metaSize":"Tamanho:","signerLabel":"Certificado de assinatura (SHA-256):","signerNote":"Toda atualização oficial é assinada com este certificado — se mudar, o arquivo não é autêntico.","ctaBtn":"Baixar MABA App Store","androidAbove":"Android 7.0 ou superior","footerStore":"Site da loja","langLabel":"Idioma"},"ru":{"title":"MABA App Store — ваш собственный магазин приложений | Скачать APK","metaDesc":"MABA App Store — ваш собственный магазин приложений. Более 4 700 бесплатных приложений, установка как в Play Store, обновления внутри приложения. Скачайте APK, полностью бесплатно.","winter":"Зимний вид","heroA":"Ваш собственный магазин приложений.","heroB":"Полностью бесплатно.","tagline":"Более 4 700 бесплатных приложений — прямо на вашем телефоне. Установка как в Play Store, обновления внутри приложения и без аккаунта.","dlBtn":"Скачать APK","freeAlways":"Бесплатно, всегда","storeLink":"Открыть сайт магазина →","phoneSearch":"Поиск приложений…","phoneUpdate":"Доступно новое обновление","phoneUpdateBtn":"Обновить сейчас","install":"Установить","whyTitle":"Почему MABA App Store?","whySub":"Всё, что нужно, — без лишних хлопот.","f1t":"Более 4 700 бесплатных приложений","f1b":"Видео, карты, заметки, файлы — приложение для каждой задачи, полностью бесплатно, без скрытых платежей. Приложения видны даже без интернета.","f2t":"Установка как в Play Store","f2b":"Виден % при скачивании, затем кнопка «Установить» — совсем как в Play Store, прямо в приложении.","f3t":"Обновления в приложении","f3b":"Когда выходит обновление, сверху появляется баннер — нажмите «Обновить сейчас», и готово. Скачивать заново не нужно.","f4t":"Без аккаунта","f4b":"Без входа, без пароля, без почты. Скачайте, откройте и начинайте устанавливать приложения.","stepsTitle":"Установить легко","stepsSub":"Всего 3 шага — готово за 1 минуту.","s1t":"Скачайте APK","s1b":"Нажмите зелёную кнопку выше. APK весит всего 438 КБ — скачается за секунды.","s2t":"Разрешите установку","s2b":"Android попросит разрешение на установку из этого источника — нажмите «Allow» или включите в настройках. Это только в первый раз.","s3t":"Откройте и наслаждайтесь","s3b":"Откройте MABA App Store — находите приложения, нажимайте «Установить» и наслаждайтесь. Новые обновления приходят сами.","verifyTitle":"Как узнать официальное приложение","verifySub":"Настоящий MABA App Store — только здесь.","verifyCard":"Официальная проверка","verifyBody":"Скачивайте только с этого сайта. Проверьте подлинность файла по хэшу SHA-256 — хэш скачанного APK должен быть именно таким:","copy":"Копировать","copied":"Скопировано","metaVersion":"Версия:","metaPackage":"Пакет:","metaSize":"Размер:","signerLabel":"Сертификат подписи (SHA-256):","signerNote":"Каждое официальное обновление подписано этим сертификатом — если он изменился, файл не настоящий.","ctaBtn":"Скачать MABA App Store","androidAbove":"Android 7.0 или выше","footerStore":"Сайт магазина","langLabel":"Язык"},"fr":{"title":"MABA App Store — Votre propre boutique d'apps | Télécharger l'APK","metaDesc":"MABA App Store — votre propre boutique d'apps. Plus de 4 700 apps gratuites, installation comme Play Store, mises à jour dans l'app. Téléchargez l'APK, entièrement gratuit.","winter":"Look hivernal","heroA":"Votre propre boutique d'apps.","heroB":"Entièrement gratuit.","tagline":"Plus de 4 700 apps gratuites — directement sur votre téléphone. Installation comme Play Store, mises à jour dans l'app, et aucun compte requis.","dlBtn":"Télécharger l'APK","freeAlways":"Gratuit, toujours","storeLink":"Voir le site de la boutique →","phoneSearch":"Rechercher des apps…","phoneUpdate":"Nouvelle mise à jour disponible","phoneUpdateBtn":"Mettre à jour","install":"Installer","whyTitle":"Pourquoi MABA App Store ?","whySub":"Tout ce qu'il vous faut — sans complications.","f1t":"Plus de 4 700 apps gratuites","f1b":"Vidéos, cartes, notes, fichiers — une app pour chaque tâche, entièrement gratuite, sans frais cachés. Les apps restent visibles même sans internet.","f2t":"Installation comme Play Store","f2b":"Voyez le % pendant le téléchargement, puis le bouton Installer — comme Play Store, dans l'app même.","f3t":"Mises à jour dans l'app","f3b":"Quand une mise à jour arrive, une bannière apparaît en haut — touchez « Mettre à jour » et c'est fait. Pas besoin de retélécharger.","f4t":"Aucun compte","f4b":"Pas de connexion, pas de mot de passe, pas d'e-mail. Téléchargez, ouvrez et commencez à installer des apps.","stepsTitle":"Installer, c'est facile","stepsSub":"Seulement 3 étapes — prêt en 1 minute.","s1t":"Téléchargez l'APK","s1b":"Touchez le bouton vert ci-dessus. L'APK ne fait que 438 Ko — téléchargé en quelques secondes.","s2t":"Autorisez l'installation","s2b":"Android demandera l'autorisation d'installer depuis cette source — touchez « Allow » ou activez-la dans les Paramètres. Seulement la première fois.","s3t":"Ouvrez et profitez","s3b":"Ouvrez MABA App Store — trouvez des apps, touchez Installer et profitez. Les mises à jour arrivent toutes seules.","verifyTitle":"Reconnaître l'app officielle","verifySub":"Le vrai MABA App Store n'est disponible qu'ici.","verifyCard":"Vérification officielle","verifyBody":"Téléchargez uniquement depuis ce site. Vérifiez l'authenticité du fichier avec son hash SHA-256 — le hash de l'APK téléchargé doit être exactement celui-ci :","copy":"Copier","copied":"Copié","metaVersion":"Version :","metaPackage":"Paquet :","metaSize":"Taille :","signerLabel":"Certificat de signature (SHA-256) :","signerNote":"Chaque mise à jour officielle est signée avec ce certificat — s'il change, le fichier n'est pas authentique.","ctaBtn":"Télécharger MABA App Store","androidAbove":"Android 7.0 ou supérieur","footerStore":"Site de la boutique","langLabel":"Langue"},"de":{"title":"MABA App Store — Dein eigener App Store | APK herunterladen","metaDesc":"MABA App Store — dein eigener App Store. Über 4.700 kostenlose Apps, Installation wie im Play Store, Updates in der App. Lade die APK herunter, komplett kostenlos.","winter":"Winter-Look","heroA":"Dein eigener App Store.","heroB":"Komplett kostenlos.","tagline":"Über 4.700 kostenlose Apps — direkt auf deinem Handy. Installation wie im Play Store, Updates in der App und kein Konto nötig.","dlBtn":"APK herunterladen","freeAlways":"Kostenlos, immer","storeLink":"Store-Website ansehen →","phoneSearch":"Apps suchen…","phoneUpdate":"Neues Update verfügbar","phoneUpdateBtn":"Jetzt aktualisieren","install":"Installieren","whyTitle":"Warum MABA App Store?","whySub":"Alles, was du brauchst — ohne Umstände.","f1t":"Über 4.700 kostenlose Apps","f1b":"Videos, Karten, Notizen, Dateien — eine App für jede Aufgabe, komplett kostenlos, keine versteckten Kosten. Apps sind auch ohne Internet sichtbar.","f2t":"Installation wie im Play Store","f2b":"Sieh die % beim Herunterladen, dann den Installieren-Button — genau wie im Play Store, direkt in der App.","f3t":"Updates in der App","f3b":"Wenn ein neues Update kommt, erscheint oben ein Banner — tippe auf „Jetzt aktualisieren“ und fertig. Kein erneutes Herunterladen nötig.","f4t":"Kein Konto","f4b":"Kein Login, kein Passwort, keine E-Mail. Herunterladen, öffnen und Apps installieren.","stepsTitle":"Installieren ist einfach","stepsSub":"Nur 3 Schritte — in 1 Minute bereit.","s1t":"Lade die APK herunter","s1b":"Tippe auf den grünen Button oben. Die APK ist nur 438 KB groß — in Sekunden heruntergeladen.","s2t":"Installation erlauben","s2b":"Android fragt nach Erlaubnis zur Installation aus dieser Quelle — tippe auf „Allow“ oder aktiviere es in den Einstellungen. Nur beim ersten Mal.","s3t":"Öffnen und genießen","s3b":"Öffne MABA App Store — finde Apps, tippe auf Installieren und genieße. Neue Updates kommen von selbst.","verifyTitle":"Die offizielle App erkennen","verifySub":"Der echte MABA App Store ist nur hier erhältlich.","verifyCard":"Offizielle Prüfung","verifyBody":"Lade nur von dieser Website herunter. Prüfe die Echtheit der Datei mit ihrem SHA-256-Hash — der Hash der heruntergeladenen APK muss genau dieser sein:","copy":"Kopieren","copied":"Kopiert","metaVersion":"Version:","metaPackage":"Paket:","metaSize":"Größe:","signerLabel":"Signaturzertifikat (SHA-256):","signerNote":"Jedes offizielle Update ist mit diesem Zertifikat signiert — ändert es sich, ist die Datei nicht echt.","ctaBtn":"MABA App Store herunterladen","androidAbove":"Android 7.0 oder höher","footerStore":"Store-Website","langLabel":"Sprache"}};
+    var current = 'ur-roman';
+    function dictFor(code) { return DICTS[code] || DICTS.en; }
+    window.__mabaT = function (key) {
+      var d = dictFor(current);
+      return d[key] || DICTS.en[key] || DICTS['ur-roman'][key] || key;
+    };
+    function apply(code, save) {
+      if (!DICTS[code]) code = 'en';
+      current = code;
+      var info = LANGS.filter(function (l) { return l.code === code; })[0];
+      document.documentElement.lang = code === 'ur-roman' ? 'ur' : code;
+      document.documentElement.dir = info && info.rtl ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var v = window.__mabaT(el.getAttribute('data-i18n'));
+        if (v) el.textContent = v;
+      });
+      document.title = window.__mabaT('title');
+      var meta = document.getElementById('meta-desc');
+      if (meta) meta.setAttribute('content', window.__mabaT('metaDesc'));
+      var cur = document.getElementById('lang-current');
+      if (cur && info) cur.textContent = info.native;
+      var btn = document.getElementById('lang-btn');
+      if (btn) btn.setAttribute('aria-label', window.__mabaT('langLabel'));
+      document.querySelectorAll('.lang-item').forEach(function (item) {
+        var on = item.getAttribute('data-lang') === code;
+        item.setAttribute('aria-selected', on ? 'true' : 'false');
+        var chk = item.querySelector('.check');
+        if (chk) chk.textContent = on ? '\u2713' : '';
+      });
+      if (save) { try { localStorage.setItem('maba-lang', code); } catch (e) {} }
+    }
+    // Picker menu banao.
+    var menu = document.getElementById('lang-menu');
+    var btn = document.getElementById('lang-btn');
+    LANGS.forEach(function (l) {
+      var item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'lang-item';
+      item.setAttribute('role', 'option');
+      item.setAttribute('data-lang', l.code);
+      item.innerHTML = '<span class="check"></span><span></span><span class="en-name"></span>';
+      item.children[1].textContent = l.native;
+      item.children[2].textContent = l.english;
+      item.addEventListener('click', function () {
+        apply(l.code, true);
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      });
+      menu.appendChild(item);
+    });
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      menu.hidden = !menu.hidden;
+      btn.setAttribute('aria-expanded', menu.hidden ? 'false' : 'true');
+    });
+    document.addEventListener('click', function (e) {
+      if (!menu.hidden && !menu.contains(e.target)) {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !menu.hidden) {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    function fromNavigator() {
+      var list = navigator.languages && navigator.languages.length
+        ? navigator.languages : [navigator.language || ''];
+      for (var i = 0; i < list.length; i++) {
+        var tag = String(list[i] || '').toLowerCase();
+        if (!tag) continue;
+        if (tag.indexOf('ur') === 0) return 'ur-roman';
+        var base = tag.split('-')[0];
+        if (base === 'ms') base = 'id';
+        if (DICTS[base]) return base;
+      }
+      return null;
+    }
+    // Pehle saved choice, phir country, phir browser, warna English.
+    var saved = null;
+    try { saved = localStorage.getItem('maba-lang'); } catch (e) {}
+    if (saved && DICTS[saved]) { apply(saved, false); return; }
+    var settled = false;
+    function settle(code) { if (!settled) { settled = true; apply(code || 'en', false); } }
+    var timer = setTimeout(function () { settle(fromNavigator()); }, 2500);
+    fetch('https://maba-app-store-live.vercel.app/api/geo')
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        clearTimeout(timer);
+        var byCountry = j && j.country ? COUNTRY_LANG[String(j.country).toUpperCase()] : null;
+        settle(byCountry || fromNavigator());
+      })
+      .catch(function () { clearTimeout(timer); settle(fromNavigator()); });
+  })();
+</script>
 
 <script>
   // Downloads ka hisaab: APK button dabte hi store ko aik chhota sa
@@ -345,8 +476,8 @@
     btn.addEventListener('click', function () {
       var text = hashEl.textContent.trim();
       function done() {
-        btn.textContent = 'Copy ho gaya';
-        setTimeout(function () { btn.textContent = 'Copy karo'; }, 2000);
+        btn.textContent = window.__mabaT ? window.__mabaT('copied') : 'Copy ho gaya';
+        setTimeout(function () { btn.textContent = window.__mabaT ? window.__mabaT('copy') : 'Copy karo'; }, 2000);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done).catch(function () {});
