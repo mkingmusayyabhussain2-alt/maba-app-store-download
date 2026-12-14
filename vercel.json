@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/:path*", "destination": "https://mabadownload.rf.gd/:path*", "permanent": true }
+  ]
+}
